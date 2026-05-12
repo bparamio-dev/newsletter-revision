@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Revisión de Diseño · Newsletter</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--gd:#00341D;--gm:#1E8A35;--gl:#25A841;--gp:#ACD084;--cream:#F8F6F0;--cream2:#EDE9DE;--border:#D8D4C8;--text:#1A1A14;--textm:#4A4A3A;--textl:#888878;--white:#FFFFFF;--accent:#E8A020;--r:10px;--sh:0 2px 12px rgba(0,52,29,.08);--shl:0 8px 32px rgba(0,52,29,.12)}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);font-size:15px;line-height:1.6}
+.ph{padding:48px 40px 40px;background:var(--gd);position:relative;overflow:hidden}
+.ph::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(172,208,132,.08)}
+.phi{max-width:820px;margin:0 auto;position:relative;z-index:1}
+.tag{display:inline-block;background:rgba(172,208,132,.18);color:var(--gp);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:16px;border:1px solid rgba(172,208,132,.25)}
+.pht{font-family:'DM Serif Display',serif;font-size:38px;color:#fff;line-height:1.15;margin-bottom:14px;max-width:520px}
+.phd{color:rgba(255,255,255,.65);font-size:15px;max-width:500px}
+.phs{display:flex;gap:24px;margin-top:28px;flex-wrap:wrap}
+.phsi{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.7);font-size:13px}
+.sn{width:26px;height:26px;border-radius:50%;background:var(--gl);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pb{background:#fff;border-bottom:1px solid var(--border);padding:12px 40px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.pbi{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.pbl{font-size:12px;color:var(--textl);white-space:nowrap}
+.pt{flex:1;height:5px;background:var(--cream2);border-radius:10px;overflow:hidden}
+.pf{height:100%;background:linear-gradient(90deg,var(--gl),var(--gp));border-radius:10px;transition:width .4s}
+.pp{font-size:12px;font-weight:600;color:var(--gm);white-space:nowrap}
+main{max-width:820px;margin:0 auto;padding:36px 40px 80px}
+.sec{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);margin-bottom:20px;overflow:hidden;box-shadow:var(--sh);transition:box-shadow .2s}
+.sec:hover{box-shadow:var(--shl)}
+.sec.done{border-color:#b8ddb0}
+.sh{display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;user-select:none;background:#fff;transition:background .15s}
+.sh:hover{background:#fafaf7}
+.sec.done .sh{background:#f0faf0}
+.si{width:36px;height:36px;border-radius:8px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.sec.done .si{background:#e0f0dc}
+.sm{flex:1}
+.st{font-size:14.5px;font-weight:600}
+.ss{font-size:12px;color:var(--textl);margin-top:1px}
+.sbadge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;background:var(--cream2);color:var(--textl)}
+.sec.done .sbadge{background:#d4edda;color:var(--gm)}
+.chev{color:var(--textl);font-size:12px;transition:transform .2s;flex-shrink:0}
+.sh.open .chev{transform:rotate(180deg)}
+.sb{border-top:1px solid var(--border);padding:26px 22px;display:none}
+.sb.open{display:block}
+.field{margin-bottom:20px}
+.field:last-child{margin-bottom:0}
+.fl{display:block;font-size:13px;font-weight:600;color:var(--textm);margin-bottom:8px}
+.fh{font-size:12px;color:var(--textl);margin-top:4px}
+textarea.fi,input.fi{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:7px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--cream);outline:none;transition:border-color .15s;resize:vertical}
+textarea.fi:focus,input.fi:focus{border-color:var(--gl);background:#fff}
+textarea.fi{min-height:84px}
+.og{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px}
+.og.c2{grid-template-columns:1fr 1fr}
+.og.c3{grid-template-columns:repeat(3,1fr)}
+.oc{border:1.5px solid var(--border);border-radius:8px;padding:11px 13px;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;display:flex;align-items:flex-start;gap:9px;background:var(--cream)}
+.oc:hover{border-color:var(--gp);background:#f4faf0}
+.oc.sel{border-color:var(--gl);background:#edf8ea;box-shadow:0 0 0 3px rgba(37,168,65,.1)}
+.oc input{display:none}
+.od{width:15px;height:15px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;margin-top:2px;transition:all .15s;display:flex;align-items:center;justify-content:center}
+.oc.sel .od{border-color:var(--gl);background:var(--gl)}
+.od::after{content:'';width:5px;height:5px;border-radius:50%;background:#fff;opacity:0;transition:opacity .15s}
+.oc.sel .od::after{opacity:1}
+.ochk{width:15px;height:15px;border-radius:4px;border:2px solid var(--border);flex-shrink:0;margin-top:2px;transition:all .15s;display:flex;align-items:center;justify-content:center}
+.oc.sel .ochk{border-color:var(--gl);background:var(--gl)}
+.ochk::after{content:'✓';font-size:9px;color:#fff;opacity:0;transition:opacity .15s;line-height:1}
+.oc.sel .ochk::after{opacity:1}
+.ot{flex:1}
+.otit{font-size:13px;font-weight:600;line-height:1.3}
+.odesc{font-size:11.5px;color:var(--textl);margin-top:2px;line-height:1.4}
+.swg{display:flex;flex-wrap:wrap;gap:10px}
+.swi{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.sw{width:46px;height:46px;border-radius:50%;border:3px solid transparent;transition:all .15s;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.sw:hover{transform:scale(1.1)}
+.swi.sel .sw{border-color:var(--text);transform:scale(1.15)}
+.swl{font-size:10px;color:var(--textl);text-align:center}
+.slw{display:flex;align-items:center;gap:12px}
+.slw input[type=range]{flex:1;-webkit-appearance:none;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gl) var(--pct,60%),var(--cream2) var(--pct,60%));outline:none}
+.slw input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gl);border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.2);cursor:pointer}
+.sv{min-width:40px;text-align:center;font-size:13px;font-weight:600;color:var(--gm);background:var(--cream);border:1px solid var(--border);border-radius:5px;padding:3px 6px}
+.sll{display:flex;justify-content:space-between;font-size:11px;color:var(--textl);margin-top:4px}
+.div{height:1px;background:var(--border);margin:18px 0}
+.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.bc{border:1.5px solid var(--border);border-radius:9px;overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s;background:#fff}
+.bc:hover{border-color:var(--gp);box-shadow:var(--sh)}
+.bc.bok{border-color:var(--gl)}
+.bc.brem{border-color:#e8a0a0;opacity:.65}
+.bc.bmod{border-color:var(--accent)}
+.bpa{height:84px;background:var(--cream);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--border);font-size:20px;overflow:hidden}
+.bbd{padding:9px 11px 11px}
+.bbn{font-size:12px;font-weight:600;margin-bottom:7px}
+.bba{display:flex;gap:5px}
+.bb{flex:1;padding:5px 4px;border-radius:5px;font-size:11px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);background:var(--cream);color:var(--textm);transition:all .15s;text-align:center;font-family:'DM Sans',sans-serif}
+.bb:hover{background:#f0f0e8}
+.bb.aok{background:#edf8ea;border-color:var(--gl);color:var(--gm);font-weight:600}
+.bb.amod{background:#fff8e6;border-color:var(--accent);color:#a06010;font-weight:600}
+.bb.arem{background:#fff0f0;border-color:#e8a0a0;color:#c03030;font-weight:600}
+.bcmt{margin-top:7px;display:none}
+.bcmt.show{display:block}
+.bcmt textarea{width:100%;padding:7px 9px;border:1.5px solid var(--border);border-radius:6px;font-size:12px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--cream);resize:none;outline:none;min-height:52px}
+.bcmt textarea:focus{border-color:var(--accent);background:#fff}
+.nb{border:1.5px dashed var(--border);border-radius:8px;padding:14px;background:var(--cream)}
+.bab{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:7px;background:var(--cream2);border:1.5px solid var(--border);color:var(--textm);font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:8px;transition:all .15s}
+.bab:hover{background:#e8f5e0;border-color:var(--gp);color:var(--gm)}
+.info{background:#fffbe8;border:1px solid #f0d870;border-radius:7px;padding:10px 14px;font-size:12.5px;color:#7a6010;margin-bottom:16px;display:flex;gap:8px}
+.sum{background:var(--gd);border-radius:var(--r);padding:30px;margin-bottom:24px;color:#fff}
+.sumt{font-family:'DM Serif Display',serif;font-size:24px;margin-bottom:6px}
+.sumd{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:20px}
+.sumo{background:rgba(0,0,0,.25);border-radius:8px;padding:18px;font-size:12px;line-height:1.7;color:rgba(255,255,255,.85);font-family:'Courier New',monospace;white-space:pre-wrap;max-height:340px;overflow-y:auto;margin-bottom:14px;border:1px solid rgba(255,255,255,.1)}
+.sumb{display:flex;gap:10px;flex-wrap:wrap}
+.bcopy,.bemail{padding:9px 18px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;border:none}
+.bcopy{background:var(--gl);color:#fff}
+.bcopy:hover{background:#1d9632}
+.bcopy.done{background:var(--gp);color:var(--gd)}
+.bemail{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.bemail:hover{background:rgba(255,255,255,.2)}
+/* mini previews */
+.mh{width:100%;height:100%;display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+.mhlogo{width:28px;height:12px;background:var(--gp);border-radius:2px}
+.mbn{width:100%;height:100%;background:linear-gradient(135deg,#e0f0e0,#c8e8b0)}
+.m2c{display:flex;width:100%;height:100%}
+.mc{flex:1;display:flex;align-items:center;justify-content:center}
+.mc:first-child{background:var(--gm)}
+.mc:last-child{background:var(--gl)}
+.mbl{width:55%;height:4px;background:rgba(255,255,255,.5);border-radius:2px}
+.mgr{display:grid;grid-template-columns:1fr 1fr;width:100%;height:100%;gap:1px;background:var(--border)}
+.mgc{background:var(--cream);display:flex;flex-direction:column;gap:3px;padding:6px}
+.mip{width:100%;flex:1;background:var(--cream2);border-radius:2px}
+.mtl{height:3px;background:var(--border);border-radius:2px;width:75%}
+.mcta{display:flex;align-items:center;justify-content:center;height:100%}
+.mctab{background:var(--gl);color:#fff;font-size:8px;font-weight:700;padding:4px 9px;border-radius:2px}
+.mvt{width:100%;height:100%;background:linear-gradient(135deg,#1a1a2e,#2d2d4e);display:flex;align-items:center;justify-content:center;font-size:22px}
+.mag{display:flex;width:100%;height:100%}
+.magc{flex:1;padding:7px;display:flex;flex-direction:column;gap:3px}
+.mat{height:3px;width:55%;background:var(--gp);border-radius:2px}
+.mattl{height:4px;background:var(--border);border-radius:2px}
+.mai{flex:1;background:var(--cream2);border-radius:2px}
+.mft{width:100%;height:100%;background:var(--gd);display:flex;align-items:center;justify-content:center;gap:6px}
+.mfs{width:14px;height:14px;background:rgba(255,255,255,.2);border-radius:3px}
+.mqt{padding:9px 12px;display:flex;gap:7px;align-items:flex-start}
+.mqp{width:28px;height:44px;background:var(--cream2);border-radius:3px;flex-shrink:0}
+.mqls{flex:1;display:flex;flex-direction:column;gap:3px;padding-top:3px}
+.mql{height:3px;background:var(--gp);border-radius:2px}
+.menc{display:flex;width:100%;height:100%}
+.menl{flex:1;background:var(--gd);padding:9px;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.menlt{height:4px;background:rgba(255,255,255,.4);border-radius:2px}
+.menlb{height:9px;width:36px;background:var(--gp);border-radius:2px}
+.menr{flex:1;background:linear-gradient(135deg,#c8e8b0,#a0d080)}
+@media(max-width:600px){.ph{padding:28px 16px}.pht{font-size:26px}main{padding:16px 14px 60px}.og.c2,.og.c3{grid-template-columns:1fr}.bg{grid-template-columns:1fr 1fr}.pb{padding:10px 14px}}
+
+/* FIGMA SECTION */
+.figma-section {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--shl);
+  margin-bottom: 20px;
+}
+.figma-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 24px 20px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, #f8fff6, #f0faf0);
+}
+.figma-header-left { flex: 1; }
+.figma-tag {
+  display: inline-block;
+  background: #d4edda;
+  color: var(--gm);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+.figma-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.figma-desc { font-size: 13px; color: var(--textm); line-height: 1.5; max-width: 480px; }
+.figma-btn-ext {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  background: var(--gd);
+  color: #fff;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity .15s;
+  flex-shrink: 0;
+}
+.figma-btn-ext:hover { opacity: .85; }
+.figma-frame-wrap { background: #1e1e2e; }
+.figma-device-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: #17172a;
+  border-bottom: 1px solid #2d2d45;
+}
+.fdb {
+  padding: 5px 12px;
+  border-radius: 5px;
+  border: 1px solid #3d3d58;
+  background: none;
+  color: #9090b0;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all .15s;
+}
+.fdb:hover { background: #2a2a40; color: #ccc; }
+.fdb.active { background: var(--gl); border-color: var(--gl); color: #fff; font-weight: 500; }
+.fdb-label { margin-left: auto; font-size: 11px; color: #5a5a78; }
+.figma-iframe-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 20px;
+  min-height: 520px;
+  transition: all .3s;
+}
+.figma-iframe.desktop {
+  width: 100%;
+  max-width: 900px;
+  height: 600px;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.5);
+  display: block;
+}
+.figma-iframe-wrap.mobile-wrap {
+  padding: 24px 20px;
+  background: #12121e;
+}
+.figma-iframe.mobile {
+  width: 390px;
+  height: 700px;
+  border: none;
+  border-radius: 36px;
+  box-shadow: 0 0 0 10px #2a2a3e, 0 0 0 11px #3a3a55, 0 20px 60px rgba(0,0,0,.6);
+  display: block;
+}
+@media(max-width:600px) {
+  .figma-header { flex-direction: column; }
+  .figma-iframe.desktop { height: 420px; }
+  .figma-iframe.mobile { width: 100%; max-width: 360px; height: 600px; }
+}
+</style>
+</head>
+<body>
+<div class="ph">
+  <div class="phi">
+    <div class="tag">Revisión de diseño · Newsletter</div>
+    <h1 class="pht">¿Qué os parece el diseño del newsletter?</h1>
+    <p class="phd">Necesitamos vuestra opinión antes de ponernos a desarrollarlo. Este formulario os guiará paso a paso para que podáis darnos feedback preciso sin conocimientos técnicos.</p>
+    <div class="phs">
+      <div class="phsi"><div class="sn">1</div>Valoración general</div>
+      <div class="phsi"><div class="sn">2</div>Estilo visual</div>
+      <div class="phsi"><div class="sn">3</div>Revisión de bloques</div>
+      <div class="phsi"><div class="sn">4</div>Bloques nuevos</div>
+      <div class="phsi"><div class="sn">5</div>Resumen final</div>
+    </div>
+  </div>
+</div>
+
+<!-- FIGMA PREVIEW -->
+<div class="figma-section">
+  <div class="figma-header">
+    <div class="figma-header-left">
+      <span class="figma-tag">Diseño de referencia</span>
+      <h2 class="figma-title">Así quedaría el newsletter</h2>
+      <p class="figma-desc">Revisad el prototipo interactivo antes de rellenar el formulario. Podéis navegar por todas las pantallas y ver cómo funciona cada bloque.</p>
+    </div>
+    <div class="figma-actions">
+      <a href="https://www.figma.com/proto/GM9xiciQTJERHI6eA7aERj/P%C3%BAblica?page-id=3941%3A2173&node-id=5187-2139&viewport=66%2C386%2C0.14&t=1CpXrie4SbhsLMEu-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=5187%3A2139&embed-host=share" target="_blank" class="figma-btn-ext">↗ Abrir en pantalla completa</a>
+    </div>
+  </div>
+  <div class="figma-frame-wrap">
+    <div class="figma-device-bar">
+      <button class="fdb active" onclick="setFigmaDevice('desktop',this)">🖥 Escritorio</button>
+      <button class="fdb" onclick="setFigmaDevice('mobile',this)">📱 Móvil</button>
+      <span class="fdb-label">Prototipo interactivo · Figma</span>
+    </div>
+    <div class="figma-iframe-wrap" id="figmaWrap">
+      <iframe
+        id="figmaFrame"
+        src="https://www.figma.com/proto/GM9xiciQTJERHI6eA7aERj/P%C3%BAblica?page-id=3941%3A2173&node-id=5187-2139&viewport=66%2C386%2C0.14&t=1CpXrie4SbhsLMEu-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=5187%3A2139&embed-host=share"
+        allowfullscreen
+        class="figma-iframe desktop"
+        title="Prototipo Newsletter COFM"
+      ></iframe>
+    </div>
+  </div>
+</div>
+
+<div class="pb">
+  <div class="pbi">
+    <span class="pbl">Progreso</span>
+    <div class="pt"><div class="pf" id="pf" style="width:0%"></div></div>
+    <span class="pp" id="pp">0%</span>
+  </div>
+</div>
+
+<main>
+
+<!-- S1: GENERAL -->
+<div class="sec" id="sec-general">
+  <div class="sh" onclick="tog('general')">
+    <div class="si">💬</div>
+    <div class="sm"><div class="st">1. Valoración general</div><div class="ss">Primera impresión y sensación global del diseño</div></div>
+    <span class="sbadge" id="b-general">Pendiente</span><span class="chev">▼</span>
+  </div>
+  <div class="sb" id="sb-general">
+    <div class="field">
+      <label class="fl">¿Cuál es vuestra primera impresión del diseño?</label>
+      <div class="og c2">
+        <label class="oc" onclick="selR(this,'imp','mpos')"><input type="radio" name="imp" value="mpos"/><div class="od"></div><div class="ot"><div class="otit">😊 Muy positiva</div><div class="odesc">Nos gusta mucho, poco que cambiar</div></div></label>
+        <label class="oc" onclick="selR(this,'imp','pos')"><input type="radio" name="imp" value="pos"/><div class="od"></div><div class="ot"><div class="otit">🙂 Positiva con ajustes</div><div class="odesc">Va bien pero queremos cambiar cosas</div></div></label>
+        <label class="oc" onclick="selR(this,'imp','cam')"><input type="radio" name="imp" value="cam"/><div class="od"></div><div class="ot"><div class="otit">🤔 Necesita cambios</div><div class="odesc">Hay bastante que revisar</div></div></label>
+        <label class="oc" onclick="selR(this,'imp','rep')"><input type="radio" name="imp" value="rep"/><div class="od"></div><div class="ot"><div class="otit">🔄 Replantear</div><div class="odesc">Preferimos otra dirección</div></div></label>
+      </div>
+    </div>
+    <div class="field">
+      <label class="fl">Puntuación general (1–10)</label>
+      <div class="slw">
+        <span style="font-size:13px;color:var(--textl)">1</span>
+        <input type="range" min="1" max="10" value="7" id="pun" oninput="updSlider(this,'punv')" style="--pct:60%"/>
+        <span style="font-size:13px;color:var(--textl)">10</span>
+        <span class="sv" id="punv">7</span>
+      </div>
+      <div class="sll"><span>Nada satisfecho</span><span>Muy satisfecho</span></div>
+    </div>
+    <div class="field">
+      <label class="fl">Comentarios generales <span style="font-weight:400;color:var(--textl)">(opcional)</span></label>
+      <textarea class="fi" id="cgen" placeholder="Lo que más os gusta, lo que menos, ideas…" oninput="upd()"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- S2: ESTILO -->
+<div class="sec" id="sec-estilo">
+  <div class="sh" onclick="tog('estilo')">
+    <div class="si">🎨</div>
+    <div class="sm"><div class="st">2. Estilo visual</div><div class="ss">Colores, tipografía, bordes e imagen de marca</div></div>
+    <span class="sbadge" id="b-estilo">Pendiente</span><span class="chev">▼</span>
+  </div>
+  <div class="sb" id="sb-estilo">
+    <div class="field">
+      <label class="fl">¿Los colores corporativos representan bien a COFM?</label>
+      <div class="og c3">
+        <label class="oc" onclick="selR(this,'col','si')"><input type="radio" name="col" value="si"/><div class="od"></div><div class="ot"><div class="otit">✅ Sí, correctos</div></div></label>
+        <label class="oc" onclick="selR(this,'col','ajt')"><input type="radio" name="col" value="ajt"/><div class="od"></div><div class="ot"><div class="otit">🎨 Ajustar tonos</div></div></label>
+        <label class="oc" onclick="selR(this,'col','cam')"><input type="radio" name="col" value="cam"/><div class="od"></div><div class="ot"><div class="otit">🔄 Cambio completo</div></div></label>
+      </div>
+      <div class="fh">Actuales: verde oscuro #00341D · verde medio #25A841 · verde claro #ACD084</div>
+    </div>
+    <div class="field">
+      <label class="fl">Color de fondo del newsletter</label>
+      <div class="swg" id="bgSwg">
+        <div class="swi sel" onclick="selSw('bg',this,'Blanco puro')" data-v="Blanco puro"><div class="sw" style="background:#FFF;border:2px solid #ddd"></div><span class="swl">Blanco</span></div>
+        <div class="swi" onclick="selSw('bg',this,'Crema')" data-v="Crema"><div class="sw" style="background:#F8F6F2"></div><span class="swl">Crema</span></div>
+        <div class="swi" onclick="selSw('bg',this,'Gris claro')" data-v="Gris claro"><div class="sw" style="background:#F2F2F2"></div><span class="swl">Gris claro</span></div>
+        <div class="swi" onclick="selSw('bg',this,'Verde suave')" data-v="Verde suave"><div class="sw" style="background:#EDF7EC"></div><span class="swl">Verde suave</span></div>
+      </div>
+      <input type="hidden" id="bgv" value="Blanco puro"/>
+    </div>
+    <div class="field">
+      <label class="fl">Color de los títulos de sección</label>
+      <div class="swg" id="ttlSwg">
+        <div class="swi sel" onclick="selSw('ttl',this,'Negro')" data-v="Negro"><div class="sw" style="background:#1A1A14"></div><span class="swl">Negro</span></div>
+        <div class="swi" onclick="selSw('ttl',this,'Verde oscuro')" data-v="Verde oscuro"><div class="sw" style="background:#00341D"></div><span class="swl">Verde oscuro</span></div>
+        <div class="swi" onclick="selSw('ttl',this,'Verde medio')" data-v="Verde medio"><div class="sw" style="background:#1E8A35"></div><span class="swl">Verde medio</span></div>
+        <div class="swi" onclick="selSw('ttl',this,'Gris oscuro')" data-v="Gris oscuro"><div class="sw" style="background:#3A3A3A"></div><span class="swl">Gris oscuro</span></div>
+      </div>
+      <input type="hidden" id="ttlv" value="Negro"/>
+    </div>
+    <div class="field">
+      <label class="fl">Tratamiento de imágenes</label>
+      <div class="og c2">
+        <label class="oc" onclick="selR(this,'img','rec')"><input type="radio" name="img" value="rec"/><div class="od"></div><div class="ot"><div class="otit">⬛ Rectangulares</div><div class="odesc">Bordes rectos, estilo más formal</div></div></label>
+        <label class="oc" onclick="selR(this,'img','red')"><input type="radio" name="img" value="red"/><div class="od"></div><div class="ot"><div class="otit">▢ Redondeadas</div><div class="odesc">Bordes suaves, aspecto moderno</div></div></label>
+      </div>
+    </div>
+    <div class="field">
+      <label class="fl">Tipografía preferida</label>
+      <div class="og">
+        <label class="oc" onclick="selR(this,'tip','sans')"><input type="radio" name="tip" value="sans"/><div class="od"></div><div class="ot"><div class="otit" style="font-family:sans-serif">Sans moderna</div><div class="odesc">Limpia, digital, actual</div></div></label>
+        <label class="oc" onclick="selR(this,'tip','serif')"><input type="radio" name="tip" value="serif"/><div class="od"></div><div class="ot"><div class="otit" style="font-family:Georgia,serif">Serif clásica</div><div class="odesc">Elegante, institucional</div></div></label>
+        <label class="oc" onclick="selR(this,'tip','act')"><input type="radio" name="tip" value="act"/><div class="od"></div><div class="ot"><div class="otit">✅ La actual</div><div class="odesc">Estamos satisfechos</div></div></label>
+      </div>
+    </div>
+    <div class="field">
+      <label class="fl">Comentarios sobre estilo visual</label>
+      <textarea class="fi" id="cest" placeholder="Ej: títulos en verde, imágenes más redondeadas, fondo ligeramente crema…" oninput="upd()"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- S3: BLOQUES -->
+<div class="sec" id="sec-bloques">
+  <div class="sh" onclick="tog('bloques')">
+    <div class="si">🧩</div>
+    <div class="sm"><div class="st">3. Revisión de bloques de contenido</div><div class="ss">Indicad para cada bloque si lo queréis mantener, modificar o eliminar</div></div>
+    <span class="sbadge" id="b-bloques">Pendiente</span><span class="chev">▼</span>
+  </div>
+  <div class="sb" id="sb-bloques">
+    <div class="info">💡 <span>Para cada bloque: <strong>✓ OK</strong> si está bien, <strong>✏ Modificar</strong> si queréis cambiar algo (describid qué), o <strong>✕ Quitar</strong> si no lo necesitáis.</span></div>
+    <div class="bg" id="bgrid"></div>
+  </div>
+</div>
+
+<!-- S4: NUEVOS -->
+<div class="sec" id="sec-nuevos">
+  <div class="sh" onclick="tog('nuevos')">
+    <div class="si">➕</div>
+    <div class="sm"><div class="st">4. ¿Necesitáis algún bloque nuevo?</div><div class="ss">Tipos de contenido que no están en el diseño actual</div></div>
+    <span class="sbadge" id="b-nuevos">Pendiente</span><span class="chev">▼</span>
+  </div>
+  <div class="sb" id="sb-nuevos">
+    <div class="field">
+      <label class="fl">Bloques adicionales que podrían ser útiles</label>
+      <div class="og c2">
+        <label class="oc" onclick="togChk(this,'ep')"><input type="checkbox"/><div class="ochk"></div><div class="ot"><div class="otit">📣 Bloque publicitario</div><div class="odesc">Espacio para patrocinadores</div></div></label>
+        <label class="oc" onclick="togChk(this,'ed')"><input type="checkbox"/><div class="ochk"></div><div class="ot"><div class="otit">⭐ Cifra / dato destacado</div><div class="odesc">Un número o estadística en grande</div></div></label>
+        <label class="oc" onclick="togChk(this,'edl')"><input type="checkbox"/><div class="ochk"></div><div class="ot"><div class="otit">📥 Descarga / recurso</div><div class="odesc">Guía, PDF, informe descargable</div></div></label>
+        <label class="oc" onclick="togChk(this,'er')"><input type="checkbox"/><div class="ochk"></div><div class="ot"><div class="otit">📱 Post de redes sociales</div><div class="odesc">Mostrar publicaciones de RRSS</div></div></label>
+        <label class="oc" onclick="togChk(this,'eo')"><input type="checkbox"/><div class="ochk"></div><div class="ot"><div class="otit">💼 Ofertas de empleo</div><div class="odesc">Bolsa de trabajo para colegiados</div></div></label>
+        <label class="oc" onclick="togChk(this,'eg')"><input type="checkbox"/><div class="ochk"></div><div class="ot"><div class="otit">🖼 Galería de imágenes</div><div class="odesc">Fotos de eventos o actos</div></div></label>
+        <label class="oc" onclick="togChk(this,'en')"><input type="checkbox"/><div class="ochk"></div><div class="ot"><div class="otit">⚖️ Normativa / legislación</div><div class="odesc">Resumen de cambios legales</div></div></label>
+        <label class="oc" onclick="togChk(this,'ef')"><input type="checkbox"/><div class="ochk"></div><div class="ot"><div class="otit">🏪 Farmacia del mes</div><div class="odesc">Destacar una farmacia colegiada</div></div></label>
+      </div>
+    </div>
+    <div class="div"></div>
+    <div class="field">
+      <label class="fl">¿Tenéis en mente algún otro tipo de bloque?</label>
+      <div class="nb">
+        <div id="cbl"></div>
+        <button class="bab" onclick="addCB()">+ Describir nuevo bloque</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S5: PRIORIDADES -->
+<div class="sec" id="sec-pri">
+  <div class="sh" onclick="tog('pri')">
+    <div class="si">🎯</div>
+    <div class="sm"><div class="st">5. Prioridades y plazos</div><div class="ss">Para orientar el trabajo del equipo de desarrollo</div></div>
+    <span class="sbadge" id="b-pri">Pendiente</span><span class="chev">▼</span>
+  </div>
+  <div class="sb" id="sb-pri">
+    <div class="field">
+      <label class="fl">¿Cuándo necesitáis tener el newsletter operativo?</label>
+      <div class="og c2">
+        <label class="oc" onclick="selR(this,'plz','2s')"><input type="radio" name="plz" value="2s"/><div class="od"></div><div class="ot"><div class="otit">🚀 Menos de 2 semanas</div></div></label>
+        <label class="oc" onclick="selR(this,'plz','1m')"><input type="radio" name="plz" value="1m"/><div class="od"></div><div class="ot"><div class="otit">📅 En torno a 1 mes</div></div></label>
+        <label class="oc" onclick="selR(this,'plz','2m')"><input type="radio" name="plz" value="2m"/><div class="od"></div><div class="ot"><div class="otit">🗓 1 a 2 meses</div></div></label>
+        <label class="oc" onclick="selR(this,'plz','nour')"><input type="radio" name="plz" value="nour"/><div class="od"></div><div class="ot"><div class="otit">😌 Sin urgencia</div></div></label>
+      </div>
+    </div>
+    <div class="field">
+      <label class="fl">¿Qué es lo más importante para vosotros?</label>
+      <div class="og c2">
+        <label class="oc" onclick="togChk(this,'pd')"><input type="checkbox"/><div class="ochk"></div><div class="ot"><div class="otit">🎨 Diseño impecable</div></div></label>
+        <label class="oc" onclick="togChk(this,'pf')"><input type="checkbox"/><div class="ochk"></div><div class="ot"><div class="otit">🖱 Facilidad de uso</div></div></label>
+        <label class="oc" onclick="togChk(this,'pm')"><input type="checkbox"/><div class="ochk"></div><div class="ot"><div class="otit">📱 Adaptado a móvil</div></div></label>
+        <label class="oc" onclick="togChk(this,'pfl')"><input type="checkbox"/><div class="ochk"></div><div class="ot"><div class="otit">🔧 Flexibilidad de contenido</div></div></label>
+      </div>
+    </div>
+    <div class="field">
+      <label class="fl">¿Algo más que comunicar al equipo?</label>
+      <textarea class="fi" id="cfin" placeholder="Cualquier detalle, restricción, referencia de diseño, pregunta para el equipo…" oninput="upd()"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- RESUMEN -->
+<div class="sum">
+  <div class="sumt">Resumen de vuestra revisión</div>
+  <p class="sumd">Se genera automáticamente con todas vuestras respuestas. Copiadlo y enviádnoslo.</p>
+  <div class="sumo" id="sout">Completad las secciones anteriores para ver el resumen aquí.</div>
+  <div class="sumb">
+    <button class="bcopy" id="bcopy" onclick="copySum()">📋 Copiar resumen</button>
+    <button class="bemail" onclick="emailSum()">✉️ Abrir en email</button>
+  </div>
+</div>
+
+</main>
+<script>
+const BLOCKS=[
+  {id:'cabecera',n:'Cabecera',p:'header'},
+  {id:'banner',n:'Banner imagen',p:'banner'},
+  {id:'noticia_dest',n:'Noticia destacada (2 col)',p:'2col'},
+  {id:'grid_noticias',n:'Grid noticias (2 col)',p:'grid'},
+  {id:'noticia_single',n:'Noticia destacada (1 col)',p:'grid'},
+  {id:'cta',n:'Botón CTA',p:'cta'},
+  {id:'video',n:'Vídeo / Formación',p:'video'},
+  {id:'iniciativa',n:'Iniciativa de éxito',p:'2col'},
+  {id:'banner_lateral',n:'Banner con texto lateral',p:'2col'},
+  {id:'agenda',n:'Agenda de eventos',p:'agenda'},
+  {id:'tribuna',n:'Tribuna de opinión',p:'quote'},
+  {id:'encuesta',n:'Banner CTA / Encuesta',p:'enc'},
+  {id:'articulo',n:'Artículo / Sección',p:'grid'},
+  {id:'footer',n:'Pie de página',p:'footer'},
+];
+const bs={};BLOCKS.forEach(b=>bs[b.id]={a:null,c:''});
+const rv={};const ck={};const sw={bg:'Blanco puro',ttl:'Negro'};
+let cbs=[],cbc=0;
+
+function prevHTML(t){
+  const m={
+    header:`<div class="mh"><div><div class="otit" style="font-size:9px">NEWSLETTER COFM</div><div style="font-size:7px;color:#ACD084;margin-top:1px">15 de marzo de 2024</div></div><div class="mhlogo"></div></div>`,
+    banner:`<div class="mbn"></div>`,
+    '2col':`<div class="m2c"><div class="mc"><div class="mbl"></div></div><div class="mc"><div class="mbl"></div></div></div>`,
+    grid:`<div class="mgr"><div class="mgc"><div class="mip"></div><div class="mtl"></div></div><div class="mgc"><div class="mip"></div><div class="mtl"></div></div></div>`,
+    cta:`<div class="mcta"><div class="mctab">Ver todas las noticias</div></div>`,
+    video:`<div class="mvt">▶</div>`,
+    agenda:`<div class="mag"><div class="magc"><div class="mat"></div><div class="mattl"></div><div class="mai"></div></div><div class="magc"><div class="mat"></div><div class="mattl"></div><div class="mai"></div></div></div>`,
+    footer:`<div class="mft"><div class="mfs"></div><div class="mfs"></div><div class="mfs"></div><div class="mfs"></div></div>`,
+    quote:`<div class="mqt"><div class="mqp"></div><div class="mqls"><div class="mql"></div><div class="mql" style="width:85%"></div><div class="mql" style="width:65%"></div></div></div>`,
+    enc:`<div class="menc"><div class="menl"><div class="menlt"></div><div class="menlt" style="width:75%"></div><div class="menlb"></div></div><div class="menr"></div></div>`,
+  };
+  return m[t]||'📦';
+}
+
+function renderBlocks(){
+  document.getElementById('bgrid').innerHTML=BLOCKS.map(b=>`
+    <div class="bc" id="bc-${b.id}">
+      <div class="bpa">${prevHTML(b.p)}</div>
+      <div class="bbd">
+        <div class="bbn">${b.n}</div>
+        <div class="bba">
+          <button class="bb" id="bok-${b.id}" onclick="setBA('${b.id}','ok')">✓ OK</button>
+          <button class="bb" id="bmod-${b.id}" onclick="setBA('${b.id}','mod')">✏ Modificar</button>
+          <button class="bb" id="brem-${b.id}" onclick="setBA('${b.id}','rem')">✕ Quitar</button>
+        </div>
+        <div class="bcmt" id="bcmt-${b.id}"><textarea placeholder="¿Qué cambiaríais?" oninput="setBC('${b.id}',this.value)"></textarea></div>
+      </div>
+    </div>`).join('');
+}
+
+function setBA(id,a){
+  bs[id].a=a;
+  ['ok','mod','rem'].forEach(x=>{
+    const b=document.getElementById(`b${x}-${id}`);
+    b.className='bb'+(x===a?' a'+x:'');
+  });
+  const card=document.getElementById(`bc-${id}`);
+  card.className='bc'+(a==='ok'?' bok':a==='rem'?' brem':a==='mod'?' bmod':'');
+  document.getElementById(`bcmt-${id}`).classList.toggle('show',a==='mod');
+  upd();genSum();
+}
+function setBC(id,v){bs[id].c=v;genSum();}
+function tog(id){
+  const sb=document.getElementById(`sb-${id}`);
+  const sh=sb.previousElementSibling;
+  const open=sb.classList.contains('open');
+  sb.classList.toggle('open',!open);
+  sh.classList.toggle('open',!open);
+  upd();
+}
+function selR(el,n,v){
+  document.querySelectorAll(`[onclick*="'${n}'"]`).forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');rv[n]=v;upd();genSum();
+}
+function togChk(el,k){el.classList.toggle('sel');ck[k]=el.classList.contains('sel');upd();genSum();}
+function selSw(g,el,v){
+  document.querySelectorAll(`#${g}Swg .swi`).forEach(s=>s.classList.remove('sel'));
+  el.classList.add('sel');sw[g]=v;document.getElementById(`${g}v`).value=v;upd();genSum();
+}
+function updSlider(inp,vid){
+  const p=((inp.value-1)/9*100).toFixed(0);
+  inp.style.setProperty('--pct',p+'%');
+  document.getElementById(vid).textContent=inp.value;
+  genSum();
+}
+function addCB(){
+  cbc++;const id='cb'+cbc;cbs.push({id,t:''});
+  const list=document.getElementById('cbl');
+  const d=document.createElement('div');
+  d.style.cssText='margin-bottom:9px;display:flex;gap:7px;';
+  d.innerHTML=`<textarea style="flex:1;padding:8px 10px;border:1.5px solid var(--border);border-radius:6px;font-size:13px;font-family:DM Sans,sans-serif;resize:none;min-height:50px;background:#fff;outline:none;" placeholder="Describid el bloque…" oninput="updCB('${id}',this.value)"></textarea><button onclick="remCB('${id}',this.closest('div'))" style="padding:5px 9px;border:1.5px solid #e8a0a0;border-radius:6px;background:#fff0f0;color:#c03030;cursor:pointer;font-size:13px;align-self:flex-start;">✕</button>`;
+  list.appendChild(d);genSum();
+}
+function updCB(id,v){const b=cbs.find(x=>x.id===id);if(b)b.t=v;genSum();}
+function remCB(id,el){cbs=cbs.filter(x=>x.id!==id);el.remove();genSum();}
+
+function upd(){
+  let f=0,t=8;
+  if(rv['imp'])f++;
+  if(rv['col'])f++;
+  if(rv['img'])f++;
+  if(rv['tip'])f++;
+  if(Object.values(bs).filter(b=>b.a).length>=BLOCKS.length*.6)f++;
+  if(rv['plz'])f++;
+  if(document.getElementById('cgen')?.value?.trim())f++;
+  if(Object.values(ck).some(v=>v)||cbs.length)f++;
+  const p=Math.round(f/t*100);
+  document.getElementById('pf').style.width=p+'%';
+  document.getElementById('pp').textContent=p+'%';
+  setBadge('general',rv['imp']?'done':null);
+  setBadge('estilo',(rv['col']&&rv['img'])?'done':null);
+  const bn=Object.values(bs).filter(b=>b.a).length;
+  setBadge('bloques',bn>=BLOCKS.length*.6?'done':null,`${bn}/${BLOCKS.length} revisados`);
+  setBadge('nuevos',(Object.values(ck).some(v=>v)||cbs.length)?'done':null);
+  setBadge('pri',rv['plz']?'done':null);
+}
+function setBadge(id,st,txt){
+  const el=document.getElementById(`b-${id}`);
+  const sec=document.getElementById(`sec-${id}`);
+  if(st==='done'){el.textContent='✓ Completado';sec.classList.add('done');}
+  else{el.textContent=txt||'Pendiente';sec.classList.remove('done');}
+}
+
+function genSum(){
+  const L=[];
+  L.push('═══════════════════════════════════════');
+  L.push('  REVISIÓN NEWSLETTER COFM');
+  L.push('  '+new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}));
+  L.push('═══════════════════════════════════════\n');
+  const il={mpos:'Muy positiva 😊',pos:'Positiva con ajustes 🙂',cam:'Necesita cambios 🤔',rep:'Replantear 🔄'};
+  L.push('── VALORACIÓN GENERAL ──────────────────');
+  L.push('Impresión: '+(il[rv['imp']]||'—'));
+  L.push('Puntuación: '+(document.getElementById('pun')?.value||'—')+'/10');
+  const cg=document.getElementById('cgen')?.value?.trim();
+  if(cg)L.push('Comentarios: '+cg);
+  L.push('');
+  L.push('── ESTILO VISUAL ────────────────────────');
+  const cl={si:'Correctos ✅',ajt:'Ajustar tonos',cam:'Cambio completo'};
+  L.push('Colores: '+(cl[rv['col']]||'—'));
+  L.push('Fondo: '+sw.bg);
+  L.push('Títulos: '+sw.ttl);
+  const ig={rec:'Rectangulares',red:'Redondeadas'};
+  L.push('Imágenes: '+(ig[rv['img']]||'—'));
+  const tl={sans:'Sans moderna',serif:'Serif clásica',act:'La actual'};
+  L.push('Tipografía: '+(tl[rv['tip']]||'—'));
+  const ce=document.getElementById('cest')?.value?.trim();
+  if(ce)L.push('Comentarios estilo: '+ce);
+  L.push('');
+  L.push('── BLOQUES DE CONTENIDO ─────────────────');
+  const ok=[],mod=[],rem=[];
+  BLOCKS.forEach(b=>{
+    const s=bs[b.id];
+    if(s.a==='ok')ok.push(b.n);
+    else if(s.a==='mod')mod.push(b.n+(s.c?' → "'+s.c+'"':''));
+    else if(s.a==='rem')rem.push(b.n);
+  });
+  if(ok.length)L.push('✓ OK: '+ok.join(', '));
+  if(mod.length){L.push('✏ Modificar:');mod.forEach(m=>L.push('   · '+m));}
+  if(rem.length)L.push('✕ Quitar: '+rem.join(', '));
+  const sin=BLOCKS.filter(b=>!bs[b.id].a).map(b=>b.n);
+  if(sin.length)L.push('Sin revisar: '+sin.join(', '));
+  L.push('');
+  L.push('── BLOQUES NUEVOS ───────────────────────');
+  const xl={ep:'Bloque publicitario',ed:'Cifra destacada',edl:'Descarga / recurso',er:'Post RRSS',eo:'Ofertas de empleo',eg:'Galería de imágenes',en:'Normativa',ef:'Farmacia del mes'};
+  const sel=Object.entries(ck).filter(([k,v])=>v&&xl[k]).map(([k])=>xl[k]);
+  if(sel.length)L.push('Bloques adicionales: '+sel.join(', '));
+  const pers=cbs.filter(b=>b.t.trim());
+  if(pers.length){L.push('Bloques descritos:');pers.forEach((b,i)=>L.push('   '+(i+1)+'. '+b.t.trim()));}
+  if(!sel.length&&!pers.length)L.push('Sin bloques nuevos solicitados');
+  L.push('');
+  L.push('── PRIORIDADES Y PLAZOS ─────────────────');
+  const pl={'2s':'Menos de 2 semanas 🚀','1m':'~1 mes','2m':'1-2 meses','nour':'Sin urgencia'};
+  L.push('Plazo: '+(pl[rv['plz']]||'—'));
+  const prl={pd:'Diseño impecable',pf:'Facilidad de uso',pm:'Adaptado a móvil',pfl:'Flexibilidad de contenido'};
+  const spr=Object.entries(ck).filter(([k,v])=>v&&prl[k]).map(([k])=>prl[k]);
+  if(spr.length)L.push('Prioridades: '+spr.join(', '));
+  const cf=document.getElementById('cfin')?.value?.trim();
+  if(cf)L.push('Comentario final: '+cf);
+  L.push('\n═══════════════════════════════════════');
+  document.getElementById('sout').textContent=L.join('\n');
+}
+function copySum(){
+  navigator.clipboard.writeText(document.getElementById('sout').textContent).then(()=>{
+    const b=document.getElementById('bcopy');
+    b.textContent='✓ Copiado';b.classList.add('done');
+    setTimeout(()=>{b.textContent='📋 Copiar resumen';b.classList.remove('done');},2200);
+  });
+}
+function emailSum(){
+  const t=encodeURIComponent(document.getElementById('sout').textContent);
+  window.location.href='mailto:?subject=Revisión Newsletter COFM&body='+t;
+}
+
+function setFigmaDevice(d, btn) {
+  document.querySelectorAll('.fdb').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const frame = document.getElementById('figmaFrame');
+  const wrap = document.getElementById('figmaWrap');
+  if (d === 'mobile') {
+    frame.className = 'figma-iframe mobile';
+    wrap.className = 'figma-iframe-wrap mobile-wrap';
+  } else {
+    frame.className = 'figma-iframe desktop';
+    wrap.className = 'figma-iframe-wrap';
+  }
+}
+renderBlocks();
+tog('general');
+genSum();
+</script>
+</body>
+</html>
